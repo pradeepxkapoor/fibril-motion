@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090a0b">
+  <meta name="description" content="See Fibril in motion, from a single filament to touch controls, sound and motion graphics. Watch the full showreel, the portrait cut or two looping wave studies.">
+  <title>Fibril · Showreels</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="preload" href="geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="viewer.css?v=5">
+  <script src="viewer.js?v=5" defer></script>
+</head>
+<body>
+  <header>
+    <h1><img src="mark.svg" width="36" height="36" alt="">Fibril<span>Showreels</span></h1>
+    <nav aria-label="Choose a film">
+      <a href="#showreel" aria-current="true"><svg viewBox="0 0 22 22" aria-hidden="true"><rect x="1.8" y="5" width="18.4" height="12" rx="2"/></svg>Showreel<small>0:56</small></a>
+      <a href="#portrait"><svg viewBox="0 0 22 22" aria-hidden="true"><rect x="5.5" y="2" width="11" height="18" rx="2"/></svg>Portrait<small>0:30</small></a>
+      <a href="#undertow"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M2 12c5-13 12 12 18 0C15 0 8 25 2 12Z"/></svg>Undertow<small>0:12</small></a>
+      <a href="#spring"><svg viewBox="0 0 22 22" aria-hidden="true"><ellipse cx="11" cy="15" rx="9" ry="3.6"/><path d="M7 14c2-.7 3-3.5 3-6.1M15 14c-2-.7-3-3.5-3-6.1"/><ellipse cx="11" cy="5.5" rx="5.6" ry="2.2"/></svg>Spring<small>0:08</small></a>
+    </nav>
+    <a id="save" href="showreel.mp4" download="Fibril-Showreel.mp4" aria-label="Download showreel MP4" title="Download showreel MP4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><span>Download</span></a>
+  </header>
+  <main>
+    <div id="screen">
+      <video playsinline controls preload="metadata" poster="showreel.webp?v=5" aria-label="Fibril showreel" aria-describedby="summary" controlslist="nodownload">
+        <a href="showreel.mp4">Watch the Fibril showreel</a>
+      </video>
+      <button id="start" hidden aria-label="Play showreel"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" stroke="none" d="M8 6a2 2 0 0 1 3-1.7l17 10a2 2 0 0 1 0 3.4l-17 10A2 2 0 0 1 8 26Z"/></svg></button>
+      <p id="error" role="status" hidden>Playback stopped. <a href="showreel.mp4">Open the MP4</a></p>
+      <noscript><a href="showreel.mp4">Watch showreel</a> · <a href="portrait.mp4">Watch portrait cut</a> · <a href="undertow.mp4">Watch Undertow</a> · <a href="spring.mp4">Watch Spring</a></noscript>
+    </div>
+    <div class="study" hidden><h2>Undertow</h2><span>Liquid filaments</span><small>12 s &nbsp; / &nbsp; 60 fps &nbsp; / &nbsp; Silent loop</small></div>
+    <section aria-label="Chapters" id="chapters"></section>
+    <p id="summary" class="sr">Instrumental music accompanies an orange wave opening against a black background. A touch sends a wave through a mesh. A drawn line turns into an animated shape, a save button lights up, a switch flips and a progress ring fills. Music moves through a waveform. Motion posters, a code sample and an orange star that becomes a loader show how to use the material.</p>
+  </main>
+</body>
+</html>
