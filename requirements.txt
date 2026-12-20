@@ -1,0 +1,10 @@
+# Optional verification and film tools. Tested on CPython 3.12.
+numpy==2.5.5
+scipy==1.18.1
+Pillow==13.0.0
+soundfile==0.14.0
+imageio-ffmpeg==0.8.2
+playwright==1.66.0
+opencv-python-headless==5.1.0.95
+markdown-it-py==4.4.0
+Pygments==2.21.0

@@ -1,0 +1,15 @@
+@font-face{font-family:Geist;src:url(data:font/woff2;base64,{{geist}}) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Plex;src:url(data:font/woff2;base64,{{plex}}) format('woff2');font-weight:500;font-display:swap}
+:root{color-scheme:dark;font:15px/1.44 Geist,Arial,sans-serif;background:#090a0b;color:#f4f6f7;letter-spacing:-.014em;--tint:#8df8ff;--line:#292c2f}
+*{box-sizing:border-box}
+body,h1,h2,p{margin:0}
+a,button{color:inherit;text-decoration:none;font:inherit;background:none;border:0;padding:0;cursor:pointer}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--tint);outline-offset:4px}
+svg{width:1.26rem;height:1.26rem;flex:none;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.73}
+header,.brand{display:flex;align-items:center}
+header{justify-content:space-between;padding:1.64rem 0;gap:1rem}
+.brand{font-weight:565;letter-spacing:-.065em;font-size:1.91rem;line-height:1;gap:.32rem}
+.brand svg{width:2.44rem;height:2.44rem;stroke-width:1.33}
+.brand span{font-weight:445;font-size:1.12rem;border-left:1px solid #434649;color:#bec2c7;padding:.07rem 0 .07rem 1.25rem;margin-left:.86rem;letter-spacing:-.024em}
+.caps{font:500 .784rem/1.33 Plex,monospace;letter-spacing:.074em;text-transform:uppercase}
+@media(max-width:700px){.brand{font-size:1.65rem}.brand svg{width:2.23rem;height:2.23rem}.brand span{display:none}}

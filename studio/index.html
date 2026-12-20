@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>Fibril · Material studio</title>
+  <link rel="stylesheet" href="studio.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><svg class="mark" viewBox="0 0 42 42" aria-hidden="true"></svg>Fibril</div>
+    <nav aria-label="Workspace">
+      <button data-mode="studio" aria-pressed="true"><i data-i="wave"></i>Studio</button>
+      <button data-mode="draw" aria-pressed="false"><i data-i="pen"></i>Draw</button>
+      <button data-mode="components" aria-pressed="false"><i data-i="grid"></i>Components</button>
+    </nav>
+    <div class="actions">
+      <button id="guide" aria-label="Studio guide" class="muted"><i data-i="book"></i><span>Guide</span></button>
+      <button id="code" class="primary"><i data-i="code"></i>Get code</button>
+    </div>
+  </header>
+  <main>
+    <div id="workbench">
+      <section id="stage" aria-label="Live material">
+        <canvas id="art" aria-label="Interactive filament animation"></canvas>
+        <canvas id="pen" aria-label="Draw a shape with a pointer or use a sample below" hidden></canvas>
+        <div id="backdrop" aria-hidden="true"></div>
+        <div class="upper">
+          <div class="caption"><p class="eyebrow" id="number"></p><h1 id="title">Undertow</h1></div>
+          <div class="glass-group">
+            <button class="icon" id="movie" title="Export MP4" aria-label="Export MP4"><i data-i="video"></i></button>
+            <button class="icon" id="camera" title="Save PNG" aria-label="Save PNG"><i data-i="camera"></i></button>
+            <button class="icon" id="expand" title="Full screen (F)" aria-label="Full screen"><i data-i="expand"></i></button>
+          </div>
+        </div>
+        <div id="draw-tips" hidden><i data-i="pen"></i>Draw anywhere to replace the shape</div>
+        <div id="toolbar">
+          <button id="play" class="round icon" title="Pause (Space)" aria-label="Pause"><i data-i="pause"></i></button>
+          <button id="restart" class="icon" title="Restart" aria-label="Restart"><i data-i="restart"></i></button>
+          <span class="time mono" id="elapsed">00:00.0</span>
+          <input type="range" id="scrub" min="0" max="12" step="0.01" value="0" aria-label="Pattern time in seconds">
+          <button id="rate" title="Change playback speed" class="mono">1×</button>
+          <div class="divider"></div>
+          <button class="icon" id="pulse" aria-label="Send impulse" title="Send impulse (P)"><i data-i="pulse"></i></button>
+        </div>
+      </section>
+      <div class="bank">
+        <div class="row bank-top"><h2 id="bank-title" hidden>Outlines</h2>
+          <div class="collection" role="group" aria-label="Preset collection">
+            <button data-bank="2" aria-pressed="true">Currents</button>
+            <button data-bank="0" aria-pressed="false">Presets</button>
+            <button data-bank="1" aria-pressed="false">Sculptures</button>
+          </div><div id="interaction"><i data-i="pointer"></i><span>Click or drag to disturb</span></div>
+          <button class="plain" id="path-input" hidden><i data-i="code"></i>Paste SVG path</button>
+        </div>
+        <div class="cards" id="presets" role="group" aria-label="Material presets"></div>
+      </div>
+    </div>
+    <section id="component-screen" hidden aria-label="Live component examples">
+      <div class="component-top row"><div><p class="eyebrow">INTERFACE STUDIES</p><h1>Components</h1></div><button id="component-play" class="ghost"><i data-i="pause"></i>Pause</button></div>
+      <div class="examples"></div>
+    </section>
+    <aside id="inspector" aria-label="Material controls">
+      <div class="row inspect-top"><h2>Controls</h2><div class="row">
+        <button class="icon" id="random" aria-label="Randomize parameters" title="Randomize (R)"><i data-i="shuffle"></i></button>
+        <button class="icon" id="reset" aria-label="Reset controls" title="Reset controls"><i data-i="reset"></i></button>
+      </div></div>
+      <div class="scroll">
+        <section class="color-section">
+          <div class="row">
+            <h3>Palette</h3><button id="edit-colors" title="Edit palette" aria-expanded="false"><span id="palette-name">Ice</span><i data-i="edit"></i></button>
+          </div>
+          <div id="palette" role="group" aria-label="Color palettes"></div>
+          <div id="colors" hidden></div>
+        </section>
+        <section id="morph-box" hidden>
+          <div class="row">
+            <label for="destination">Morph to</label>
+            <select id="destination"></select>
+          </div>
+          <div id="blend" hidden>
+            <div class="row">
+              <label for="auto"><input type="checkbox" id="auto" checked>Animate</label>
+              <button id="swap" class="plain" title="Swap starting and ending shapes">Swap shapes</button>
+            </div>
+            <div class="control" id="mix" hidden>
+              <div class="row"><label for="blend-level">Blend</label><output id="blend-percent" for="blend-level">50%</output></div>
+              <input type="range" id="blend-level" min="0" max="100" value="50" step="1">
+            </div>
+          </div>
+        </section>
+        <div id="groups"></div>
+        <div class="row backend"><span id="backend"></span><span id="dimensions"></span></div>
+      </div>
+    </aside>
+  </main>
+
+  <dialog id="movie-modal" aria-labelledby="movie-title">
+    <div class="modal-top row"><h2 id="movie-title">Export MP4</h2><button class="icon" data-close aria-label="Close"><i data-i="close"></i></button></div>
+    <form id="movie-form" class="modal-body">
+      <div class="row">
+        <label for="size">Frame size</label>
+        <select id="size">
+          <option value="1920,1080">Landscape · 1920 × 1080</option>
+          <option value="1080,1920">Portrait · 1080 × 1920</option>
+          <option value="1080,1080">Square · 1080 × 1080</option>
+          <option value="1280,720">HD · 1280 × 720</option>
+          <option value="3840,2160">4K · 3840 × 2160</option>
+          <option value="exact">Preview size</option>
+        </select>
+      </div>
+      <div class="row">
+        <label for="duration">Duration in seconds</label>
+        <input type="number" id="duration" min="0.5" max="30" step="0.5" value="4" required>
+      </div>
+      <div class="row">
+        <label for="fps">Frame rate</label>
+        <select id="fps"><option>24</option><option>30</option><option selected>60</option></select>
+      </div>
+      <div class="row">
+        <label for="quality">Detail</label>
+        <select id="quality"><option value="balanced">Balanced</option><option value="high" selected>High</option><option value="ultra">Ultra</option></select>
+      </div>
+      <label id="cycle-row" class="row" hidden><span>Fit one seamless cycle</span><input type="checkbox" id="cycle"></label>
+      <p id="movie-note"></p>
+      <progress id="movie-progress" max="100" value="0" aria-label="Export progress" hidden></progress>
+      <p id="movie-status" role="status"></p>
+      <div class="modal-actions"><button class="ghost" id="cancel-export" type="button">Cancel</button><button class="primary" id="start-export"><i data-i="download"></i>Render MP4</button></div>
+    </form>
+  </dialog>
+  <dialog id="code-modal" aria-labelledby="code-heading">
+    <div class="modal-top row"><h2 id="code-heading">Get code</h2><button class="icon" data-close aria-label="Close"><i data-i="close"></i></button></div>
+    <div class="modal-body">
+      <div class="row"><div id="formats" class="segmented" role="group" aria-label="Code format">
+        <button data-format="html" aria-pressed="true">HTML</button><button data-format="module" aria-pressed="false">Module</button><button data-format="react" aria-pressed="false">React</button></div>
+        <button class="plain" id="copy"><i data-i="copy"></i>Copy</button>
+      </div>
+      <pre><code id="snippet"></code></pre>
+      <p id="code-help"></p>
+      <div class="modal-actions"><button class="ghost" id="get-js"><i data-i="download"></i>Library JS</button><button class="primary" id="get-html"><i data-i="download"></i>Standalone HTML</button></div>
+    </div>
+  </dialog>
+
+  <dialog id="guide-modal" aria-labelledby="guide-heading">
+    <div class="modal-top row"><h2 id="guide-heading">Studio guide</h2><button class="icon" data-close aria-label="Close"><i data-i="close"></i></button></div>
+    <div class="modal-body guide-copy">
+      <h3>Play the surface</h3>
+      <p>Choose a current, preset or sculpture below the canvas. Drag across the strands or press <kbd>P</kbd> to send a pulse through the mesh. Pause with <kbd>Space</kbd> and scrub to isolate a moment. The ruler follows the current 12 seconds of motion.</p>
+      <h3>Change the feel</h3>
+      <p>In Currents, lower Coupling to let the crest slip across the surface. Raise it to pull the web into the wave and leave a trough behind. Increase Tension for taut arcs, Fray to separate tips and Beading to catch light in droplets.</p>
+      <p>Raise Damping for a brief response to a touch, or lower it for a long ripple. Backlight shines through a fold and brings out its rim. Aperture controls the depth of field. Focus moves the sharp band toward or away from you.</p>
+      <h3>Make a shape</h3>
+      <p>In Draw, sketch one continuous line, pick an outline or paste SVG path data. Fibril fits that contour to the canvas. Adjust curl and width to shape the light along it. Morph to another outline with an automatic or manual blend. Choose “Keep current shape” to save your drawing as the destination and draw a second one.</p>
+      <h3>Take a still or a clip</h3>
+      <p>The camera saves a PNG of the visible material. The video button renders a silent MP4 from the current pattern time using WebCodecs when the browser supports H.264. Temporary pointer waves are excluded from the clip. In Undertow and Spring, fit one seamless cycle to any length from 3 to 30 seconds. The export adjusts speed to match.</p>
+      <h3>Use it in a project</h3>
+      <p>Get code exports the current settings. Download the independent HTML to run it offline, or copy the snippet and take the matching library file. Components includes working controls with their own source.</p>
+      <div class="shortcuts"><span><kbd>1</kbd>–<kbd>6</kbd> Preset</span><span><kbd>R</kbd> Randomize</span><span><kbd>F</kbd> Full screen</span></div>
+      <p class="license">Fibril Motion 0.1.0 · MIT license · No runtime dependencies</p>
+    </div>
+  </dialog>
+
+  <dialog id="path-modal" aria-labelledby="path-heading">
+    <div class="modal-top row"><h2 id="path-heading">Paste SVG path</h2><button class="icon" data-close aria-label="Close"><i data-i="close"></i></button></div>
+    <form class="modal-body" id="path-form">
+      <label for="svg-data">Paste the <code>d</code> value from a single continuous path.</label>
+      <textarea id="svg-data" rows="6" required maxlength="50000" spellcheck="false" placeholder="M 0 50 C 30 0 70 100 100 50"></textarea>
+      <p id="path-status" role="alert"></p>
+      <div class="modal-actions"><button class="primary">Apply path</button></div>
+    </form>
+  </dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <script id="runtime" src="../dist/fibril.global.js"></script>
+  <script src="components.js"></script>
+  <script src="studio.js"></script>
+</body>
+</html>

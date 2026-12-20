@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tide · Loading indicator</title>
+<style>
+* { box-sizing:border-box }
+:root { color-scheme:dark; font:16px/1.4 "Segoe UI",system-ui,sans-serif; color:#fff5ea; background:#090808; --orange:#ff812f }
+body { margin:0; min-height:100vh; min-height:100svh; display:grid; align-items:center; justify-items:center;
+  background:radial-gradient(ellipse at 50% 43%,#35190e 0%,#1c110e 31%,#0e0b0a 55%,#080809 100%) }
+main { width:min(92vw,520px); padding:26px 0 44px; display:grid; justify-items:center }
+header { width:100%; display:flex; align-items:center; justify-content:space-between; padding:0 4px }
+h1 { display:flex; align-items:center; gap:7px; margin:0; font-size:23px; font-weight:600; letter-spacing:-.04em }
+h1 svg { width:30px; height:30px; fill:var(--orange); filter:drop-shadow(0 0 7px #ff6b1164) }
+button { display:inline-flex; gap:8px; align-items:center; justify-content:center; line-height:1;
+  font-family:inherit; font-size:14px; font-weight:500; border:none; background:none; color:#c2b1a7; min-height:44px; cursor:pointer }
+button:not(:disabled):hover { color:white }
+button:disabled { cursor:auto; color:var(--orange) }
+button:focus-visible, input:focus-visible { outline:2px solid var(--orange); outline-offset:4px }
+#motion svg { width:15px; height:15px; fill:currentColor }
+#display { display:grid; justify-items:center; margin:12px 0 38px }
+#stage { position:relative; width:min(90vw,55svh,475px); aspect-ratio:1; display:grid; place-items:center }
+canvas { position:absolute; width:100%; height:100%; display:block; pointer-events:none }
+output { font-size:clamp(36px,min(12vw,7.8svh),69px); font-weight:350; letter-spacing:-.05em; font-variant-numeric:tabular-nums; z-index:1 }
+output span { font-size:.55em; color:var(--orange); margin-left:.09em; vertical-align:.35em }
+@media(prefers-reduced-motion:no-preference) {
+  #stage.reveal output { animation:appear .4s ease both }
+  @keyframes appear { 0%, 55% { opacity:0 } 100% { opacity:1 } }
+}
+#status { font-size:15px; color:#d4c3ba; letter-spacing:.04em; margin:0 }
+#status.done { color:var(--orange) }
+#controls { width:min(330px,89vw); display:grid; gap:13px }
+#mode { display:grid; grid-template-columns:1fr 1fr; background:#191413; padding:4px; border:1px solid #3d2b24; border-radius:32px }
+#mode button { border-radius:28px }
+#mode button[aria-pressed=true] { color:#ffb57e; background:#432210; box-shadow:inset 0 0 0 1px #794126 }
+label { display:flex; gap:13px; align-items:center; color:#b8a298; font-size:13px; font-variant-numeric:tabular-nums }
+input { appearance:none; flex:1; min-width:0; height:44px; margin:0; background:none; cursor:pointer; accent-color:var(--orange) }
+input::-webkit-slider-runnable-track { height:4px; border-radius:12px; background:linear-gradient(to right,var(--orange) var(--p),#462b1d var(--p)) }
+input::-webkit-slider-thumb { appearance:none; width:16px; height:16px; margin-top:-6px; border-radius:50%;
+  background:#fff3e9; border:2px solid var(--orange); box-shadow:0 0 15px #ff741977 }
+input::-moz-range-track { height:4px; background:#462b1d }
+input::-moz-range-progress { height:4px; background:var(--orange) }
+input::-moz-range-thumb { background:#fff3e9; border:2px solid var(--orange); border-radius:100% }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+@media(max-height:630px) {
+ main { padding:10px 0 }
+ #display { margin:0 0 12px }
+ #stage { width:min(90vw,max(182px,calc(100svh - 221px))) }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1><svg viewBox="0 0 100 100" aria-hidden="true"><path id="brand" d="M50 11 C56 39 61 44 90 50 C61 56 56 61 50 89 C44 61 39 56 10 50 C39 44 44 39 50 11 Z"/></svg>Tide</h1>
+    <button type="button" id="motion"><svg viewBox="0 0 16 16" aria-hidden="true"><path/></svg><span>Pause</span></button>
+  </header>
+  <section id="display" aria-label="Loading indicator">
+    <div id="stage" aria-busy="true">
+      <canvas aria-hidden="true"></canvas>
+      <progress class="sr" max="100" aria-label="Loading"></progress>
+      <output for="level" aria-live="off" hidden><bdi></bdi><span>%</span></output>
+    </div>
+    <p id="status" role="status">Loading…</p>
+  </section>
+  <div id="controls">
+    <div id="mode" role="group" aria-label="Indicator style">
+      <button type="button" id="logo" aria-pressed="true">Logo</button>
+      <button type="button" id="ring" aria-pressed="false">Progress ring</button>
+    </div>
+    <label><span aria-hidden="true">0%</span><input id="level" aria-label="Preview progress" type="range" min="0" max="100" value="64"><span aria-hidden="true">100%</span></label>
+  </div>
+</main>
+
+<script src="../dist/fibril.global.js"></script>
+<script>
+const el = selector => document.querySelector(selector)
+const range = el('#level')
+const motion = el('#motion')
+const media = matchMedia('(prefers-reduced-motion: reduce)')
+let progress = range.valueAsNumber / 100
+let showingRing = false
+let finished = false
+
+// Both contours start at twelve o'clock and run clockwise.
+// The morph uses the material's value. The slider supplies the arc length independently.
+const { createFibril, outline, morph } = Fibril
+const mark = outline(el('#brand'), { size:1.88, width:.17, curl:.25, flutter:.4 })
+const circle = outline('M50 0 A50 50 0 1 1 49.999 0 Z',
+  { size:1.83, width:.18, curl:.23, flutter:.37, progress:true })
+function arc(fiber, u, time) {
+  circle(fiber, u, time, progress)
+  if (progress === 1) {
+    fiber.opacity = 1
+    fiber.intensity = .7
+  } else {
+    // A faint unfilled track stays visible even at zero.
+    fiber.intensity = .42 + (fiber.intensity - .42) * fiber.opacity
+    fiber.opacity = .07 + .93 * fiber.opacity
+  }
+}
+const running = { speed:.64, fray:.61, turbulence:.82, glint:1, bloom:.72 }
+const settled = { speed:0, fray:.22, turbulence:.25, glint:.93, bloom:.55 }
+const fx = createFibril(el('canvas'), {
+  preset:'tide', palette:['#70372c','#ff580d','#ffbf60'], pattern:'still', web:0, background:null, time:1.48,
+  elevation:90, roll:0, target:.19, drift:0, aperture:.22, density:.98,
+  trace:morph(mark, arc), value:0, ...running
+})
+
+function labelMotion() {
+  const label = finished ? 'Settled' : fx.playing ? 'Pause' : 'Play'
+  motion.disabled = finished
+  motion.querySelector('span').textContent = label
+  motion.querySelector('path').setAttribute('d', {
+    Pause:'M3 2h3v12H3z M10 2h3v12h-3z',
+    Play:'M4 2v12l10-6Z',
+    Settled:'M1 8l2-2 3 3 7-7 2 2-9 9Z'
+  }[label])
+}
+
+function material() {
+  return { ...(finished ? settled : running), value:showingRing ? 1 : 0 }
+}
+
+function preview(ring) {
+  const done = ring && range.valueAsNumber === 100
+  const changed = ring !== showingRing || done !== finished
+  if (showingRing !== ring) el('#stage').classList.toggle('reveal', ring && fx.playing)
+  showingRing = ring
+  finished = done
+  progress = range.valueAsNumber / 100
+  const percent = range.value + '%'
+  range.style.setProperty('--p', percent)
+  range.setAttribute('aria-valuetext', percent)
+  el('#logo').setAttribute('aria-pressed', !ring)
+  el('#ring').setAttribute('aria-pressed', ring)
+  el('#stage').setAttribute('aria-busy', !done)
+  if (ring) el('progress').value = range.valueAsNumber
+  else el('progress').removeAttribute('value')
+  el('output').hidden = !ring
+  el('bdi').textContent = range.value
+  if (changed) {
+    el('#status').textContent = done ? 'Complete' : 'Loading…'
+    el('#status').classList.toggle('done', done)
+    fx.transition(material(), fx.playing ? (done ? .62 : .44) : 0)
+  } else fx.render()
+  labelMotion()
+}
+
+el('#ring').onclick = () => preview(true)
+el('#logo').onclick = () => preview(false)
+range.oninput = () => preview(true)
+motion.onclick = () => {
+  if (fx.playing) {
+    fx.pause()
+    fx.set(material())
+  } else fx.play()
+  labelMotion()
+}
+function preferenceChanged() {
+  if (!fx.playing) fx.set(material())
+  labelMotion()
+}
+media.addEventListener('change', preferenceChanged)
+window.addEventListener('pagehide', event => {
+  if (event.persisted) return
+  media.removeEventListener('change', preferenceChanged)
+  fx.destroy()
+})
+preview(false)
+</script>
+</body>
+</html>

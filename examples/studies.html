@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Motion posters · Fibril</title>
+  <link rel="stylesheet" href="studies.css">
+</head>
+<body>
+  <header>
+    <h1><svg viewBox="0 0 42 42" aria-hidden="true" id="logo"></svg>Fibril</h1>
+    <h2>Motion posters</h2>
+    <button id="play">Pause</button>
+  </header>
+  <main aria-label="Live posters"></main>
+  <footer>
+    <p>Choose a title to edit it. Save a frame at 2272 × 3180.</p>
+    <output id="notice" aria-live="polite"></output>
+  </footer>
+  <dialog aria-labelledby="heading">
+    <form id="editor">
+      <h2 id="heading">Edit poster</h2>
+      <label>Headline <input id="title" required maxlength="15" autocomplete="off"></label>
+      <label id="second">Second line <input id="subtitle" maxlength="15" autocomplete="off"></label>
+      <label>Caption <input id="caption" maxlength="24" autocomplete="off"></label>
+      <label id="event">Date <input id="date" maxlength="20" autocomplete="off"></label>
+      <div><button type="button" id="reset">Reset</button><button id="cancel" type="button">Cancel</button><button type="submit">Apply</button></div>
+    </form>
+  </dialog>
+  <script src="../dist/fibril.global.js"></script>
+  <script src="studies.js"></script>
+</body>
+</html>

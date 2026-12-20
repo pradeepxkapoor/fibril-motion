@@ -1,0 +1,46 @@
+@font-face{font-family:Geist;src:url(../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Plex;src:url(../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{font:15px/1.35 Geist,Arial,sans-serif;letter-spacing:-.02em;color:#151512;background:#eae8df;--margin:clamp(22px,4.65vw,97px)}
+*{box-sizing:border-box}
+body,h1,h2,p{margin:0}
+body{padding:0 var(--margin);display:grid;grid-template-rows:auto 1fr auto;min-height:100dvh}
+header,footer{display:flex;gap:24px;align-items:center;justify-content:space-between;padding-block:clamp(14px,3vh,40px);position:relative}
+header{border-bottom:1px solid #17161035}
+footer{border-top:1px solid #17161035;color:#57544f;font-size:14px}
+header h2{font-weight:510;font-size:17px;letter-spacing:-.042em;position:absolute;left:50%;transform:translateX(-50%)}
+h1{font-size:28px;font-weight:585;letter-spacing:-.069em;display:flex;align-items:center;gap:7px}
+#logo{width:39px;height:39px;stroke:currentColor;stroke-width:1.35;fill:none;transform:rotate(-9deg)}
+button,input{font:inherit;color:inherit;letter-spacing:-.023em}
+button{border:0;background:transparent;border-radius:25px;display:flex;gap:8px;align-items:center;justify-content:center;min-height:38px;font-size:14px;padding:0;font-weight:510;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid #3520cc;outline-offset:4px}
+button:hover{text-decoration:underline}
+button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.6}
+#play,button[type=submit]{background:#151512;color:#f9f9f6;padding:0 20px;min-width:100px}
+#play:hover,button[type=submit]:hover{background:#35352e;text-decoration:none}
+main{display:grid;align-items:center;justify-self:center;align-self:center;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.21vw;width:100%;max-width:max(825px,143vh);padding-block:clamp(22px,3.5vh,56px) 13px}
+article{min-width:0}
+canvas{display:block;width:100%;aspect-ratio:568/795;box-shadow:0 8px 20px #29211321;cursor:pointer}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:10px}
+.name{min-width:0}
+.name span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.name svg{flex:none;width:15px;height:15px}
+.png{font-family:Plex,monospace;font-size:13px}
+dialog{color:inherit;width:min(420px,95vw);background:#f7f5ee;border-radius:16px;border:none;box-shadow:0 18px 140px #15110b45;padding:26px}
+dialog::backdrop{background:#1c1c1452;backdrop-filter:blur(8px)}
+form,label{display:grid;gap:17px}
+form h2{font-weight:510;letter-spacing:-.05em}
+label{gap:5px;font-weight:525;font-size:14px}
+label[hidden]{display:none}
+input{padding:8px 12px;border-radius:6px;border:1px solid #25221844;background:#ffffff8a}
+form div{display:flex;gap:23px;align-items:center;margin-top:12px}
+#reset{margin-right:auto}
+@media(max-width:730px){
+  header h2{font-size:14px}
+  #logo{display:none}
+  h1{font-size:25px}
+  #play{font-size:13px;padding:0 14px;min-width:82px}
+  main{grid-template-columns:1fr;gap:24px;max-width:443px;padding-bottom:27px}
+  footer{display:block}
+  #notice{display:block;margin-top:7px}
+}
+@media(max-width:359px){header h2{font-size:13px;left:47%}}

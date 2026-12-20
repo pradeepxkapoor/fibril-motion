@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fibril · Field guide</title>
+  <style>
+  {{common}}
+  .wrap{width:min(92%,1330px);margin:auto}
+  header{border-bottom:1px solid var(--line)}
+  header a:last-child{display:flex;align-items:center;gap:.6rem;font-weight:500}
+  header a:hover{color:var(--tint)}
+  .reader{display:grid;grid-template-columns:minmax(15rem,21%) minmax(0,1fr);gap:clamp(1.72rem,5.5vw,7rem)}
+  aside{position:sticky;top:0;max-height:100vh;overflow:auto;padding:2.65rem 1rem 2rem 0;scrollbar-width:thin}
+  nav a{display:block;line-height:1.28;letter-spacing:-.017em;border-left:1px solid var(--line);padding:.52rem .9rem;color:#b1b6bc}
+  nav a.main{font-weight:510;color:white;font-size:1.03rem;margin-top:1.04rem}
+  nav a.sub{font-size:.94rem;padding:.396rem .9rem .396rem 1.58rem}
+  nav a[aria-current="true"]{border-color:var(--tint);color:var(--tint);background:#90f8ff09}
+  nav a:hover{color:white;background:#ffffff0a}
+  .caps{color:var(--tint)}
+  article{max-width:940px;width:100%;min-width:0;line-height:1.66;font-size:1.07rem;color:#cacdd1;padding-bottom:7rem;letter-spacing:-.006em;overflow-wrap:anywhere}
+  section{border-bottom:1px solid var(--line);padding-bottom:3.9rem;margin:2.65rem 0 4rem}
+  h1,h2,h3,summary{color:white;font-weight:510;line-height:1.12}
+  h1{font-size:clamp(2.35rem,4.1vw,3.94rem);letter-spacing:-.062em;margin:1rem 0 1.62rem}
+  h2{font-size:clamp(1.66rem,2.13vw,2.18rem);letter-spacing:-.047em;margin:2.62rem 0 .94rem}
+  h3{font-size:1.32rem;letter-spacing:-.026em;margin:2rem 0 .86rem}
+  p{margin:.83rem 0}
+  img{display:block;width:100%;border-radius:.6rem;margin:1.85rem 0}
+  ol,ul{padding-left:1.63rem}
+  li{padding:.11rem 0 .35rem .28rem}
+  li::marker{color:var(--tint)}
+  strong{color:#f5f6f7;font-weight:580}
+  article a{color:var(--tint);text-decoration:underline;text-decoration-color:#7fe3ed77;text-underline-offset:3px}
+  article a:hover{text-decoration-color:currentColor}
+  blockquote{background:#14191d;border-left:3px solid var(--tint);padding:.41rem 1.4rem;margin:1.3rem 0}
+  pre,code{font-family:Plex,monospace;font-size:.885em;letter-spacing:0;line-height:1.67}
+  code{color:#dbe7ec;background:#1c2125;padding:.08rem .22rem;border-radius:4px}
+  pre{max-width:100%;overflow:auto;padding:1.27rem 1.42rem;margin:0;background:#121417;border-radius:.73rem;border:1px solid #282b2f;scrollbar-width:thin;tab-size:2}
+  pre code{font-size:1em;display:block;background:none;min-width:max-content;color:#dde5eb;padding:0}
+  .sample{position:relative;margin:1.38rem 0;isolation:isolate}
+  .sample button{position:absolute;top:.68rem;right:.73rem;border:1px solid #373b40;border-radius:.42rem;font-size:.79rem;font-weight:510;padding:.25rem .68rem;background:#181b1f}
+  .sample button:hover{border-color:#6c9090;color:var(--tint)}
+  .sample pre{padding-top:2.98rem}
+  pre .k,pre .kd,pre .kr,pre .kn,pre .ow{color:#e3acff}
+  pre .s,pre .s1,pre .s2,pre .sa,pre .sb,pre .sh,pre .si,pre .sx{color:#a6f1c0}
+  pre .c,pre .c1,pre .cm{color:#92a1ab}
+  pre .m,pre .mi,pre .mf,pre .kc{color:#ffbb8b}
+  pre .nb,pre .nx,pre .nf,pre .nt,pre .na{color:#a0dcf7}
+  table{width:100%;display:block;overflow-x:auto;max-width:100%;border-collapse:collapse;margin:1.48rem 0;font-size:.965rem;line-height:1.48}
+  th,td{border-bottom:1px solid var(--line);text-align:left;padding:.84rem .81rem;vertical-align:top;min-width:8rem}
+  td:last-child{min-width:14rem}
+  th{font-size:.91rem;color:#d1d7dd;background:#141619;font-weight:530}
+  td code{overflow-wrap:normal}
+  [id]{scroll-margin-top:1.8rem}
+  details{border-top:1px solid var(--line);padding:.5rem 0}
+  summary{padding:1rem .21rem;cursor:pointer;font:500 .97rem Plex,monospace}
+  summary::marker{color:#84edf6}
+  .mobile{display:none}
+  @media(max-width:840px){
+    .reader{display:block}.brand span,aside{display:none}
+    .mobile{display:block;margin-top:.83rem}
+    .mobile select{width:100%;max-width:100%;color:#d4dce1;background:#14171a;border-radius:.38rem;border:1px solid var(--line);font:inherit;padding:.68rem}
+    article{font-size:1rem}section{margin-top:1.8rem}
+    h1{margin-top:.9rem}table{font-size:.918rem}th,td{min-width:6.4rem;padding:.64rem .39rem}td:last-child{min-width:10.5rem}
+    pre{font-size:.84rem;padding-inline:1rem}header{padding:1rem 0}
+    article img{border-radius:.32rem}nav{width:100%}
+  }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header><a class="brand" href="Start-Here.html">{{logo}} Fibril <span>Field guide</span></a><a href="Fibril-Studio.html">Open Studio {{arrow}}</a></header>
+    <div class="reader">
+      <aside><div class="caps">Contents</div><nav>{{navigation}}</nav></aside>
+      <label class="mobile"><select id="jump" aria-label="Jump to a topic">{{options}}</select></label>
+      <article>{{body}}</article>
+    </div>
+  </div>
+  <script>
+    const jump=document.getElementById('jump')
+    const links=[...document.querySelectorAll('nav a')]
+    const points=links.map(a=>document.getElementById(a.hash.slice(1)))
+    function go() {
+      const el=document.getElementById(location.hash.slice(1))
+      if (el?.tagName==='DETAILS') {el.open=true;el.scrollIntoView()}
+    }
+    function show() {
+      let index=0
+      for (let i=0;i<points.length;i++) if (points[i] && points[i].getBoundingClientRect().top<85) index=i
+      if (links[index].getAttribute('aria-current')==='true') return
+      for(const link of links) link.removeAttribute('aria-current')
+      links[index].setAttribute('aria-current','true')
+      const menu=links[index].closest('aside'), rect=links[index].getBoundingClientRect()
+      if(rect.bottom>innerHeight-20 || rect.top<15)menu.scrollTop+=rect.top-innerHeight*.4
+      jump.value=links[index].hash
+    }
+    jump.onchange=()=>{location.hash=jump.value}
+    window.addEventListener('hashchange',go)
+    window.addEventListener('scroll',show,{passive:true})
+    for(const b of document.querySelectorAll('.sample button')) b.onclick=async()=>{
+      const code=b.nextElementSibling
+      try {await navigator.clipboard.writeText(code.textContent);b.textContent='Copied'}
+      catch {
+        const range=document.createRange()
+        range.selectNodeContents(code)
+        getSelection().removeAllRanges()
+        getSelection().addRange(range)
+        b.textContent='Selected'
+      }
+      setTimeout(()=>{b.textContent='Copy'},1800)
+    }
+    go()
+    show()
+  </script>
+  <!-- {{licenses}} -->
+</body>
+</html>

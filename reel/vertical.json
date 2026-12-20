@@ -1,0 +1,14 @@
+[
+  [0, 120, "hook", "The bud opens", 0],
+  [120, 240, "wordmark", "Identity", 4],
+  [240, 360, "tap", "Touch sends a wave", 10],
+  [360, 480, "path", "A line becomes a surface", 14],
+  [480, 600, "save", "A save action", 18],
+  [600, 720, "toggle", "Toggle on", 20],
+  [720, 960, "meter", "Progress from the current value", 22],
+  [960, 1200, "player", "The score drives the waveform", 26],
+  [1200, 1320, "prints", "Motion posters", 32],
+  [1320, 1440, "api", "A code example", 42],
+  [1440, 1680, "encore", "Agent skill, star loader and material studies", 48],
+  [1680, 1800, "end", "Release card", 52]
+]

@@ -1,0 +1,54 @@
+{
+  "name": "fibril-motion",
+  "version": "0.1.0",
+  "description": "A reactive filament material for the web. Sculpt waves, glowing fibers and kinetic controls in code.",
+  "homepage": "https://pradeepxkapoor.github.io/fibril-motion/",
+  "repository": { "type": "git", "url": "git+https://github.com/pradeepxkapoor/fibril-motion.git" },
+  "bugs": { "url": "https://github.com/pradeepxkapoor/fibril-motion/issues" },
+  "type": "module",
+  "license": "MIT",
+  "sideEffects": ["./dist/fibril.global.js"],
+  "main": "./dist/fibril.cjs",
+  "module": "./dist/fibril.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/fibril.js",
+      "require": "./dist/fibril.cjs"
+    },
+    "./browser": "./dist/fibril.global.js"
+  },
+  "files": [
+    "dist",
+    "src",
+    "LICENSE",
+    "README.md",
+    "docs/api.md"
+  ],
+  "keywords": [
+    "webgl",
+    "animation",
+    "filaments",
+    "particles",
+    "creative-coding",
+    "ui",
+    "canvas",
+    "generative"
+  ],
+  "scripts": {
+    "build": "tsc && node tools/build.mjs && node tools/studio.mjs && node tools/examples.mjs",
+    "posters": "python tools/posters.py && node tools/studio.mjs && node tools/examples.mjs",
+    "test": "tsc && node tools/build.mjs && node tools/studio.mjs && node tools/examples.mjs && node --test tests/*.test.mjs",
+    "test:browser": "python tests/browser.py && python tests/waves.py",
+    "pack:library": "tsc && node tools/build.mjs && node tools/package.mjs && pnpm --dir .lab/library pack --pack-destination ../../release",
+    "dev": "node tools/serve.mjs",
+    "prepack": "tsc && node tools/build.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "esbuild": "0.27.3",
+    "typescript": "5.9.3"
+  }
+}

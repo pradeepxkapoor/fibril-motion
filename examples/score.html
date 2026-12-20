@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090a">
+  <title>Ripple Score · Fibril</title>
+  <link rel="stylesheet" href="score.css">
+</head>
+<body>
+  <header>
+    <h1><svg class="symbol" viewBox="0 0 32 32" aria-hidden="true"><g transform="rotate(-28 16 16)">
+      <ellipse cx="16" cy="20" rx="15" ry="7.5"/><ellipse cx="16" cy="16" rx="12" ry="6"/>
+      <ellipse cx="16" cy="12" rx="9" ry="4.5"/><ellipse cx="16" cy="8" rx="6" ry="3"/>
+    </g></svg>Ripple Score</h1>
+    <div class="actions">
+      <button id="code" aria-label="Get code"><svg viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg><span>Get code</span></button>
+      <button class="primary" id="export"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Export<span> MP4</span></button>
+    </div>
+  </header>
+  <main>
+    <canvas tabindex="0" role="button" aria-label="Add a wave here. Enter places it at the center."></canvas>
+    <div class="helper">
+      <p id="tip">Tap the surface to add a wave</p><output id="count"></output>
+    </div>
+    <div class="swatches" aria-label="Color palette" role="group"></div>
+    <div id="notice" role="status" hidden></div>
+  </main>
+  <footer>
+    <div class="tools">
+      <div class="brush" aria-label="New wave shape" role="group">
+        <button data-shape="Drop" aria-pressed="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="14" rx="10" ry="5"/><ellipse cx="12" cy="11" rx="5" ry="3"/></svg>Drop</button>
+        <button data-shape="Crown"><svg viewBox="0 0 24 24"><path d="M2 8q4 10 6 0l2 5 2-8 3 8 2-5q1 10 5 0l-3 9c-4 3-10 3-14 0Z"/></svg>Crown</button>
+        <button data-shape="Curl"><svg viewBox="0 0 24 24"><path d="M2 16c7 1 6-11 14-10 6 0 6 7 3 8-2 1-5-2-2-3M4 20c6 0 8-4 9-9"/></svg>Curl</button>
+        <button data-shape="Swirl"><svg viewBox="0 0 24 24"><path d="M12 12c1-3 4 0 3 2-2 4-8 2-8-2-1-6 7-9 12-4 5 6-1 15-9 13-10-2-11-15 0-19"/></svg>Swirl</button>
+      </div>
+      <div class="edit">
+        <button id="undo" title="Undo last edit" aria-label="Undo last edit"><svg viewBox="0 0 24 24"><path d="m9 4-6 6 6 6M4 10h11a5 5 0 1 1 0 10h-5"/></svg></button>
+        <button id="clear">Clear</button>
+        <button id="reset" title="Restore demo" aria-label="Restore demo"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 1 7"/></svg></button>
+      </div>
+    </div>
+    <div class="deck">
+      <button id="play" class="primary" aria-label="Play" title="Play or pause (Space)"><svg viewBox="0 0 24 24"><path d="M6 3l15 9L6 21Z"/></svg></button>
+      <span class="mono" id="stamp" aria-hidden="true"></span>
+      <div class="strip">
+        <div id="grid" aria-hidden="true"></div>
+        <input type="range" min="0" max="8" step=".001" aria-label="Loop position" id="time" value="0">
+        <div id="notes"></div>
+        <div id="needle"></div>
+      </div>
+      <label class="speed"><svg viewBox="0 0 24 24"><path d="M5 7h12l-3-3m3 3-3 3M19 17H7l3-3m-3 3 3 3M5 7a3 3 0 0 0-3 3v4m17 3a3 3 0 0 0 3-3v-4"/></svg>
+        <select id="seconds" aria-label="Loop length"><option value="4">4 s</option><option value="8" selected>8 s</option><option value="12">12 s</option><option value="16">16 s</option></select>
+      </label>
+    </div>
+  </footer>
+  <dialog aria-labelledby="heading">
+    <div class="top"><h2 id="heading">Your wave loop</h2><button id="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+    <section id="source">
+      <p>This JavaScript recreates your score on a canvas. Download the HTML to play it offline with the library included.</p>
+      <pre><code></code></pre>
+      <div class="row"><button id="copy">Copy JS</button><button id="html" class="primary">Download HTML</button></div>
+    </section>
+    <form hidden id="encoder">
+      <p id="length"></p>
+      <label class="row">Frame size<select id="size"><option value="1920,1080">1920 × 1080</option><option value="1080,1920">1080 × 1920</option><option value="1080,1080">1080 × 1080</option><option value="1280,720">1280 × 720</option></select></label>
+      <label class="row">Frame rate<select id="fps"><option value="30">30 fps</option><option value="60" selected>60 fps</option></select></label>
+      <progress value="0" max="1" hidden></progress>
+      <p role="status" id="result"></p>
+      <div class="row"><button id="cancel" type="button">Cancel</button><button id="render" class="primary">Render MP4</button></div>
+    </form>
+  </dialog>
+  <script src="../dist/fibril.global.js"></script>
+  <script src="score.js"></script>
+</body>
+</html>

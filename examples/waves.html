@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0b0c">
+  <title>Fibril · Wave layers</title>
+  <link rel="stylesheet" href="waves.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1><svg viewBox="0 0 36 36" aria-hidden="true"><g transform="rotate(-25 18 18)">
+        <ellipse cx="17" cy="12" rx="14" ry="4.4"/>
+        <path d="M3 12C22 17-1 26 4 27c6 2 15-10 14-12m13-3c-10 5 3 9 2 15M8 13c8 5 2 9-3 13m19-12c-2 5 1 9 9 13M12 15c4 4 0 7-2 10m10-10c1 5 4 9 7 11"/>
+      </g></svg>Fibril <span>Wave layers</span></h1>
+      <div class="tools">
+        <button id="wipe" aria-label="Wipe comparison" aria-pressed="false" title="Drag across the images to compare">
+          <svg viewBox="0 0 24 24"><path d="M12 2v20M9 5H3v14h6m6-14h6v14h-6"/></svg>
+          <span>Wipe</span>
+        </button>
+      </div>
+    </header>
+    <div class="menu">
+      <div id="chapters" role="group" aria-label="Choose a material"></div>
+      <span class="caps">60 frames / second</span>
+    </div>
+    <div id="pair">
+      <div class="panel" id="left">
+        <canvas id="base" aria-label="Model with isolated structure"></canvas>
+      </div>
+      <div class="panel" id="right"><canvas id="live" aria-label="Full material rendered from code"></canvas></div>
+      <div id="comparison">
+        <span class="tag a" id="left-title">Web</span>
+        <span class="tag b" id="right-title">Spring</span>
+      </div>
+      <div id="split" hidden>
+        <div class="divider"><span><svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4"/></svg></span></div>
+        <input type="range" id="wipe-position" min="0" max="100" value="50" aria-label="Comparison boundary">
+      </div>
+    </div>
+    <div class="clock">
+      <div class="transport">
+        <button id="play" title="Play or pause (Space)" aria-label="Play">
+          <svg viewBox="0 0 24 24"><path id="triangle" fill="currentColor" d="M6 4l14 8-14 8Z"/><path id="bars" stroke-width="4" d="M8 5v14m8-14v14"/></svg>
+        </button>
+        <button id="prev" title="Previous frame (Left arrow)" aria-label="Previous frame"><svg viewBox="0 0 24 24"><path d="M5 5v14M19 5 9 12l10 7Z"/></svg></button>
+        <button id="next" title="Next frame (Right arrow)" aria-label="Next frame"><svg viewBox="0 0 24 24"><path d="M19 5v14M5 5l10 7-10 7Z"/></svg></button>
+        <select aria-label="Playback speed" id="rate"><option value=".25">0.25×</option><option selected value=".5">0.5×</option><option value="1">1×</option></select>
+      </div>
+      <div class="track">
+        <div class="line"></div>
+        <div id="guide"></div>
+        <input type="range" min="0" max="479" step="1" value="34" id="scrub" aria-label="Playback frame">
+      </div>
+      <div class="time"><output id="elapsed" for="scrub">0.567 s</output><span id="count">f034</span></div>
+    </div>
+    <div class="notes">
+      <section>
+        <div class="caps" id="marker"></div>
+        <h2 id="topic"></h2>
+        <p id="caption"></p>
+        <div class="show">
+          <label for="view" class="caps">Left view</label>
+          <select id="view">
+            <option value="web" selected>Web only</option>
+            <option value="crest">Crest only</option>
+            <option value="bare">No coupling</option>
+          </select>
+        </div>
+      </section>
+      <section id="tuning" aria-label="Material settings">
+        <div><span class="caps" id="material">Spring</span><button id="reset">Reset</button></div>
+        <div id="params"></div>
+      </section>
+    </div>
+    <footer><span>Web and crest share a single clock.</span><span>Space to play &nbsp; · &nbsp; ← &nbsp; → to step</span></footer>
+  </main>
+  <script src="../dist/fibril.global.js"></script>
+  <script src="waves.js"></script>
+</body>
+</html>

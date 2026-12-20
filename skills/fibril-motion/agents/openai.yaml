@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fibril Motion"
+  short_description: "Design and tune reactive filament materials on the web"
+  default_prompt: "Use $fibril-motion to create a reactive filament effect for a web interface."

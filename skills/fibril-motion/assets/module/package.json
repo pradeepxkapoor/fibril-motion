@@ -1,0 +1,7 @@
+{
+  "name": "fibril-motion",
+  "type": "module",
+  "private": true,
+  "main": "./fibril.js",
+  "types": "./fibril.d.ts"
+}

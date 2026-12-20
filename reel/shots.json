@@ -1,0 +1,22 @@
+[
+  [0, 120, "emerge", "A tight bud flares out across its web"],
+  [120, 240, "breaker", "Travel inside the moving front"],
+  [240, 360, "identity", "Fibril and the material"],
+  [360, 480, "fray", "Pull a bundle apart with one parameter"],
+  [480, 600, "lens", "Rack focus across the crest"],
+  [600, 720, "touch", "Two physical impulses at the pointer"],
+  [720, 840, "dive", "Ride the pulse into a breaking ring"],
+  [840, 1080, "outline", "A path becomes light and folds into a control"],
+  [1080, 1200, "save", "Press, release and confirm"],
+  [1200, 1320, "switch", "The contour tightens around a switch"],
+  [1320, 1560, "meter", "Drive a ring to completion"],
+  [1560, 1800, "signal", "The actual score drives an audio player"],
+  [1800, 1920, "type", "Live type mask"],
+  [1920, 2040, "posters", "Three identities in motion"],
+  [2040, 2280, "site", "An album site on desktop and mobile"],
+  [2280, 2520, "studio", "Choose a preset, change its palette, get code"],
+  [2520, 2640, "code", "Use the library"],
+  [2640, 2760, "skill", "Use the skill"],
+  [2760, 3120, "rush", "A final run through the material"],
+  [3120, 3360, "signature", "Fibril, open source"]
+]
